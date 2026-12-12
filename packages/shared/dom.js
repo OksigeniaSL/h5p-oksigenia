@@ -134,40 +134,6 @@ function readableWindows() {
 }
 
 /**
- * @returns {number} The bars fixed at the bottom of the outermost page that can be read, which stay over the game: the
- *   activity navigation of some Moodle themes (Boost Union keeps «Previous» and «Next» there, 65 px), or none. Measured as
- *   `pageBar` does from the top, up the stack of bars at three points across the page.
- */
-export function pageFooter() {
-  let top = Infinity;
-  const windows = readableWindows(), win = windows[windows.length - 1];
-  if (win === window) {
-    return 0;
-  }
-  const doc = win.document, height = win.innerHeight;
-  const isBar = (r) => r.width >= win.innerWidth / 2 && r.height < height / 3 && r.bottom >= Math.min(top, height) - 4;
-  for (let k = 0; k < 4; k++) {
-    const before = top;
-    for (const x of [0.25, 0.5, 0.75]) {
-      for (let n = doc.elementFromPoint(win.innerWidth * x, Math.min(top, height) - 2); n && n !== doc.body && n !== doc.documentElement; n = n.parentElement) {
-        const position = win.getComputedStyle(n).position;
-        if (position === 'fixed' || position === 'sticky') {
-          const r = n.getBoundingClientRect();
-          if (isBar(r)) {
-            top = Math.min(top, r.top);
-          }
-          break;
-        }
-      }
-    }
-    if (top >= before) {
-      break;
-    }
-  }
-  return top === Infinity ? 0 : Math.max(0, Math.round(height - top));
-}
-
-/**
  * @param {Element} node
  * @returns {boolean} Whether the element shows in the outermost window that can be read, clear of its bars.
  */

@@ -8,13 +8,14 @@
 import semantics from '../semantics.json';
 import library from '../library.json';
 import {
-  Announcer, bringIntoView, el, exitFullScreenButton, fill, pageBar, pageFooter, paintOuterFrames, plain, resizeFrames, texts,
+  Announcer, bringIntoView, el, exitFullScreenButton, fill, pageBar, paintOuterFrames, plain, resizeFrames, texts,
   watchPageColourMode,
 } from '../../shared/dom.js';
 import { fillInDefinition, fillInResponse } from '../../shared/xapi.js';
 import { cheerTier, confetti, reducedMotion, scoreRing } from '../../shared/cheer.js';
 import { Sounds, volumeSlider } from '../../shared/sound.js';
 import { BalanceGame, MAX_GUESS, POINTS, sizeOf } from './game.js';
+import { pageFooter } from './page-footer.js';
 import { View, VIEWS } from './views.js';
 import '../../shared/dark.css';
 import './balance-scale.css';
