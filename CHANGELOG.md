@@ -2,7 +2,7 @@
 
 Each game has its own versions and tags (`alphabet-wheel-v1.0.0`).
 
-## Balance Scale 1.0.7 (not released yet)
+## Balance Scale 1.0.7 (12 December 2026)
 
 - «Start at» in «Fine tuning» works. The H5P editor saves a group with a single field as the value of that field, and the
   game read it as nothing: every game started on the first level, whatever the teacher chose.
