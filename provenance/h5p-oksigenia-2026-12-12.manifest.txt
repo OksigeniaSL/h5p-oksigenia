@@ -1,0 +1,20 @@
+Provenance seal (OpenTimestamps)
+================================
+
+Repository:   OksigeniaSL/h5p-oksigenia
+Holder:       Oksigenia S.L.
+Commit:       0335c5ce5ecb8670b4cdddac464bba169d4d29dd
+Tree:         0a710dc933c8503a2ae45d67f9e68529f005693f
+Commit date:  2026-12-12T20:01:09+00:00
+Sealed (UTC): 2026-12-12T20:32:47Z
+Signed tag:   provenance-2026-12-12
+
+This file pins the state of the repository. Its .ots proof anchors it in the
+Bitcoin blockchain through OpenTimestamps: the content existed no later than
+the time of that block. The tree hash identifies the content alone, so a later
+copy with the same files has the same tree. The signed tag adds who sealed it.
+
+Verify:
+  git rev-parse 0335c5ce5ecb8670b4cdddac464bba169d4d29dd^{tree}
+  ots verify h5p-oksigenia-2026-12-12.manifest.txt.ots
+  git -c gpg.ssh.allowedSignersFile=provenance/allowed_signers verify-tag provenance-2026-12-12
