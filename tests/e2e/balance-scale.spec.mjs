@@ -348,6 +348,46 @@ test('under a page bar taller than Moodle\'s, the whole round still fits under i
   expect(ask.y, 'and not far below').toBeLessThan(104 + 60);
 });
 
+test('over a bar fixed at the bottom of the page, as Boost Union\'s «Previous» and «Next», the whole round fits', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const frame = await open(page, 'es');
+  // Moodle's bar at the top and the activity navigation fixed at the bottom, 65 px, with the course index at the side.
+  await page.evaluate(() => {
+    const fixed = (css) => {
+      const d = document.createElement('div');
+      d.style.cssText = `position:fixed;background:#333;z-index:9;${css}`;
+      document.body.append(d);
+    };
+    fixed('left:0;right:0;top:0;height:60px');
+    fixed('left:0;width:280px;top:60px;bottom:0;opacity:0.2');
+    fixed('left:280px;right:0;bottom:0;height:65px');
+    document.body.style.padding = '60px 0 65px 280px';
+  });
+  await frame.locator('.bs-choice-bag').click();
+  await page.waitForTimeout(650);
+  await expect(frame.locator('.bs')).toHaveClass(/bs-wide/);
+  const content = await frame.locator('.bs').boundingBox();
+  expect(content.height, 'the game fits between the two bars').toBeLessThanOrEqual(768 - 60 - 65);
+  // Brought into view from further down the page, from the instruction to the equality under the scale.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await frame.evaluate(() => H5P.instances[0].focusRound());
+  await page.waitForTimeout(800);
+  const ask = await frame.locator('.bs-instruction').boundingBox();
+  const equality = await frame.locator('.bs-equality').boundingBox();
+  expect(ask.y, 'under the bar at the top').toBeGreaterThanOrEqual(60);
+  expect(equality.y + equality.height, 'the equality above the bar at the bottom').toBeLessThanOrEqual(768 - 65);
+});
+
+test('the level to start at, as the H5P editor saves its group of one field, is the level of the first round', async ({ page }) => {
+  const frame = await open(page, 'es');
+  // The editor saves «Fine tuning» as the value of its only field: «2», not {"startLevel": "2"}.
+  const levels = await frame.evaluate(() => ['2', '1', { startLevel: '2' }, '', undefined].map((tuning) => {
+    const game = new H5P.BalanceScale({ topic: 'bag', tuning }, 'start-level', {});
+    return game.newGame('bag').level;
+  }));
+  expect(levels).toEqual([2, 1, 2, 0, 0]);
+});
+
 /** The languages of the examples, with the folder of the recorded instructions of each. */
 const VOICED = { es: 'es', en: 'en', fr: 'fr', de: 'de', it: 'it', nl: 'nl', 'pt-br': 'pt-br', sv: 'sv' };
 

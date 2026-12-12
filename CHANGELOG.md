@@ -2,6 +2,14 @@
 
 Each game has its own versions and tags (`alphabet-wheel-v1.0.0`).
 
+## Balance Scale 1.0.7 (not released yet)
+
+- «Start at» in «Fine tuning» works. The H5P editor saves a group with a single field as the value of that field, and the
+  game read it as nothing: every game started on the first level, whatever the teacher chose.
+- On a page with a bar fixed at the bottom, as the «Previous» and «Next» of the Boost Union theme, the whole round fits
+  between the bars on a wide screen too: the equality under the scale stayed behind the bar (55 px short on a laptop of
+  1366 × 768).
+
 ## Alphabet Wheel 1.0.14 (27 November 2026)
 
 - The pictures are larger. Beside the panel, the picture takes as much of the wheel as the ring of letters leaves, and on a

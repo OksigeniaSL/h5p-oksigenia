@@ -8,7 +8,7 @@
 import semantics from '../semantics.json';
 import library from '../library.json';
 import {
-  Announcer, bringIntoView, el, exitFullScreenButton, fill, pageBar, paintOuterFrames, plain, resizeFrames, texts,
+  Announcer, bringIntoView, el, exitFullScreenButton, fill, pageBar, pageFooter, paintOuterFrames, plain, resizeFrames, texts,
   watchPageColourMode,
 } from '../../shared/dom.js';
 import { fillInDefinition, fillInResponse } from '../../shared/xapi.js';
@@ -28,6 +28,18 @@ const defaultsOf = (name) => Object.fromEntries(
 const L10N = defaultsOf('l10n');
 const BEHAVIOUR = defaultsOf('behaviour');
 const TUNING = defaultsOf('tuning');
+
+/**
+ * @param {*} tuning The «Fine tuning» group of the content.
+ * @returns {Object} Its fields. The group has a single field, and the H5P editor saves such a group as the value of that
+ *   field («2»), not as an object: so it reached the game as nothing, and every game started on the first level.
+ */
+const tuningOf = (tuning) => {
+  if (tuning && typeof tuning === 'object') {
+    return tuning;
+  }
+  return tuning === undefined || tuning === null || tuning === '' ? {} : { startLevel: tuning };
+};
 
 /** Name of the game when the content has no title, for xAPI and parents. */
 const FALLBACK_TITLE = 'Balance Scale';
@@ -81,7 +93,7 @@ const ROOM_CHANGE = 48;
 /** From this width of the game on, the tray goes beside the scale: a Moodle page at 1100 px with its course index open
  * leaves the game about 670 px, and one above the other did not fit in the height left. */
 const WIDE = 600;
-/** One above the other, the page may also keep a bar at the bottom (Moodle's activity navigation, a phone's toolbar). */
+/** One above the other, the page may keep a bar at the bottom that cannot be measured (a phone's toolbar). */
 const BOTTOM_BAR = 65;
 /** A balanced scale swings a little before the round is told as won. */
 const WIN_DELAY_MS = 520;
@@ -153,7 +165,7 @@ export default class BalanceScale extends H5P.EventDispatcher {
     this.extras = extras;
     this.l10n = texts(L10N, params.l10n);
     this.behaviour = { ...BEHAVIOUR, ...(params.behaviour || {}) };
-    this.tuning = { ...TUNING, ...(params.tuning || {}) };
+    this.tuning = { ...TUNING, ...tuningOf(params.tuning) };
     // A package exported by Moodle carries the library's name as its title («Balance Scale», in English): not shown.
     this.title = plain(extras.metadata && extras.metadata.title);
     if (this.title === FALLBACK_TITLE) {
@@ -1752,6 +1764,8 @@ export default class BalanceScale extends H5P.EventDispatcher {
     // be left with little room. That stays so until the room changes for real (a turned phone, full screen), not to
     // swing between the two: the bigger tray made the page scroll, the scrollbar narrowed the game, and so on, in Firefox.
     const bar = full ? 0 : this.topBar();
+    // Bars fixed at the bottom of the page, such as the activity navigation of Boost Union, also stay over the game.
+    const footer = full ? 0 : pageFooter();
     const tall = this.viewHeight() - bar, wide0 = this.root.clientWidth, seen = this.roomSeen;
     if (!seen || Math.abs(seen.wide - wide0) > ROOM_CHANGE || Math.abs(seen.tall - tall) > ROOM_CHANGE) {
       this.roomSeen = { wide: wide0, tall };
@@ -1772,7 +1786,7 @@ export default class BalanceScale extends H5P.EventDispatcher {
     for (let k = 0; k < 3; k++) {
       const page = content.getBoundingClientRect().bottom - document.documentElement.getBoundingClientRect().top;
       const used = page - this.scene.getBoundingClientRect().height;
-      room = this.viewHeight() - (full ? 0 : bar + (wide ? 0 : BOTTOM_BAR)) - used - 10;
+      room = this.viewHeight() - (full ? 0 : bar + (wide ? footer : Math.max(BOTTOM_BAR, footer))) - used - 10;
       const height = Math.round(Math.max(MIN_SCENE, Math.min(room, 560, this.scene.clientWidth / (wide ? 1.15 : 1.35))));
       const now = parseFloat(this.root.style.getPropertyValue('--bs-scene-h')) || 0;
       if (Math.abs(now - height) < 2) {
