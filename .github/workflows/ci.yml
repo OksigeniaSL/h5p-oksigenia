@@ -2,12 +2,15 @@ name: ci
 
 # Unit tests, language files, build, the example .h5p files and the end-to-end tests in a browser against the
 # h5p-cli dev server.
+#
+# Runs for a release tag, or by hand before tagging (gh workflow run ci.yml --ref main): the same checks pass on the
+# development machine before every push, so a push to main does not wait for them here. The secret scan and the
+# signature check still run on every push.
 
 on:
-  pull_request:
   push:
-    branches: [main]
     tags: ['*-v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
