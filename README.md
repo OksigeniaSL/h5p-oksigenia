@@ -112,7 +112,7 @@ node tests/boards/firefox98.mjs
 ## On the classroom board
 
 The same games for the whole class at once, with the teacher keeping score, are in
-[Oksigenia Classtools](https://github.com/OksigeniaSL/moodle-local_oksigeniaclasstools), the classroom board for
+[Classtools](https://github.com/aguatacuperche/moodle-local_tekoclasstools), the classroom board for
 Moodle.
 
 ## License

@@ -12,14 +12,6 @@ a real classroom. A few things to keep in mind before opening a pull request.
 - No external services, no CDN, no tracking, no WebP images (H5P does not accept them).
 - Nothing may rely on colour alone, and everything must work with the keyboard and a screen reader.
 
-## Before your first commit
-
-Turn on the repository hooks once in your clone:
-
-```
-git config core.hooksPath .githooks
-```
-
 ## Pull requests
 
 - One topic per pull request, with a short explanation of why and how it was tested.

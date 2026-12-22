@@ -114,7 +114,7 @@ node tests/boards/firefox98.mjs
 ## En la pizarra de clase
 
 Los mismos juegos, para toda la clase a la vez y con el docente llevando la cuenta, están en
-[Oksigenia Classtools](https://github.com/OksigeniaSL/moodle-local_oksigeniaclasstools), la pizarra de aula para
+[Classtools](https://github.com/aguatacuperche/moodle-local_tekoclasstools), la pizarra de aula para
 Moodle.
 
 ## Licencia
